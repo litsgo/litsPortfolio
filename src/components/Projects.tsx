@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { ExternalLink, Smartphone, Monitor, Globe } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import Reveal from '@/components/Reveal';
 import finalBCC from '@/assets/Final BCC 2.png';
 import finalBLC from '@/assets/Final BLC.png';
 import frontCover from '@/assets/Front Cover Design 2.png';
@@ -149,23 +150,20 @@ const Projects = () => {
           {/* Projects grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project, index) => (
-              <Card 
-                key={index}
-                className={`group overflow-hidden card-hover transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${300 + index * 200}ms` }}
-              >
+              <Reveal key={index} delay={(index % 3) * 120} className="h-full">
+              <Card className="group h-full overflow-hidden card-hover">
                 {/* Project image */}
                 <div className="relative overflow-hidden">
                   <img
                     src={project.image}
                     alt={`${project.title} screenshot`}
-                    className="w-full h-90 object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-90 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   {/* Hover overlay with buttons */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="flex space-x-3">
+                    <div className="flex space-x-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                       <Button 
                         size="sm" 
                         className="bg-primary hover:bg-primary-hover text-white"
@@ -200,6 +198,7 @@ const Projects = () => {
                   </div>
                 </div>
               </Card>
+              </Reveal>
             ))}
           </div>
 

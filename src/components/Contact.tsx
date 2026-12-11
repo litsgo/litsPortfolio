@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Facebook } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import Reveal from '@/components/Reveal';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -147,7 +148,8 @@ const Contact = () => {
 
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <Card className={`p-8 card-hover transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+            <Reveal variant="left">
+            <Card className="p-8 card-hover">
               <h3 className="text-2xl font-semibold mb-6">Send me a message</h3>
               
               <form action="https://formsubmit.co/4f971b9e9ed5da1c23287692fad146b0" method="POST" onSubmit={handleSubmit} className="space-y-6">
@@ -222,9 +224,10 @@ const Contact = () => {
                 </Button>
               </form>
             </Card>
+            </Reveal>
 
             {/* Contact Information */}
-            <div className={`transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+            <Reveal variant="right" delay={150}>
               <div className="mb-8">
                 <h3 className="text-2xl font-semibold mb-6">Get in touch</h3>
                 <p className="text-muted-foreground leading-relaxed mb-8">
@@ -235,8 +238,8 @@ const Contact = () => {
                 {/* Contact Details */}
                 <div className="space-y-4 mb-8">
                   {contactInfo.map((info, index) => (
-                    <div key={index} className="flex items-center group">
-                      <div className="bg-gradient-primary p-3 rounded-lg mr-4 group-hover:scale-110 transition-transform duration-200">
+                    <div key={index} className="flex items-center group transition-transform duration-300 hover:translate-x-1">
+                      <div className="bg-gradient-primary p-3 rounded-lg mr-4 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                         <info.icon className="h-5 w-5 text-white" />
                       </div>
                       <div>
@@ -266,7 +269,7 @@ const Contact = () => {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-3 bg-muted rounded-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110 ${social.color}`}
+                        className={`p-3 bg-muted rounded-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${social.color}`}
                         aria-label={social.label}
                       >
                         <social.icon className="h-5 w-5" />
@@ -286,7 +289,7 @@ const Contact = () => {
                   Currently accepting new projects. Let's create something amazing together!
                 </p>
               </Card>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

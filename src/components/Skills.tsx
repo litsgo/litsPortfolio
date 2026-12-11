@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import Reveal from '@/components/Reveal';
 import { 
   Palette, 
   Globe,
@@ -85,13 +86,10 @@ const Skills = () => {
           {/* Technical Skills Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 mb-16">
             {skillCategories.map((category, index) => (
-              <Card 
-                key={index}
-                className={`p-6 card-hover transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${300 + index * 150}ms` }}
-              >
+              <Reveal key={index} variant={index % 2 === 0 ? 'left' : 'right'} delay={index * 150} className="h-full">
+              <Card className="group h-full p-6 card-hover">
                 <div className="flex items-center mb-6">
-                  <div className="bg-gradient-primary p-3 rounded-lg mr-4">
+                  <div className="bg-gradient-primary p-3 rounded-lg mr-4 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                     <category.icon className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="text-xl font-semibold">{category.title}</h3>
@@ -117,6 +115,7 @@ const Skills = () => {
                   ))}
                 </div>
               </Card>
+              </Reveal>
             ))}
           </div>
 
@@ -128,8 +127,8 @@ const Skills = () => {
                 <Badge 
                   key={index}
                   variant="outline"
-                  className={`px-4 py-2 text-sm border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105 cursor-default ${animateProgress ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                  style={{ transitionDelay: `${1000 + index * 50}ms` }}
+                  className={`px-4 py-2 text-sm border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110 hover:-translate-y-1 cursor-default ${animateProgress ? 'animate-in fade-in zoom-in-75 slide-in-from-bottom-2 fill-mode-both' : 'opacity-0'}`}
+                  style={{ animationDelay: `${300 + index * 50}ms` }}
                 >
                   {tool}
                 </Badge>
@@ -142,16 +141,14 @@ const Skills = () => {
             <h3 className="text-2xl font-semibold mb-8 text-center">Professional Skills</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {softSkills.map((skill, index) => (
-                <Card 
-                  key={index}
-                  className={`p-6 text-center card-hover transition-all duration-1000 ${animateProgress ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                  style={{ transitionDelay: `${1200 + index * 100}ms` }}
-                >
-                  <div className="bg-gradient-primary p-3 rounded-full w-fit mx-auto mb-4">
+                <Reveal key={index} variant="zoom" delay={index * 100} className="h-full">
+                <Card className="group h-full p-6 text-center card-hover">
+                  <div className="bg-gradient-primary p-3 rounded-full w-fit mx-auto mb-4 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
                     <skill.icon className="h-6 w-6 text-white" />
                   </div>
                   <h4 className="font-semibold text-sm">{skill.name}</h4>
                 </Card>
+                </Reveal>
               ))}
             </div>
           </div>

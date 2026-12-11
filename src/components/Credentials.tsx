@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Award } from 'lucide-react';
+import Reveal from '@/components/Reveal';
 import Badge1 from '@/assets/Badge1.png';
 import Badge2 from '@/assets/Badge2.png';
 import Badge3 from '@/assets/Badge3.png';
@@ -85,19 +86,18 @@ const Credentials = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {credsyBadges.map((badge, index) => (
+                  <Reveal key={index} variant="zoom" delay={(index % 3) * 120} className="h-full">
                   <a
-                    key={index}
                     href={badge.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                    style={{ transitionDelay: `${400 + index * 100}ms` }}
+                    className="group block h-full"
                   >
                     <Card className="h-full p-6 card-hover flex flex-col items-center text-center">
                       <img 
                         src={badge.image} 
                         alt={badge.title}
-                        className="h-40 w-40 object-cover rounded-lg mb-4"
+                        className="h-40 w-40 object-cover rounded-lg mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
                       />
                       <h4 className="font-semibold text-lg mb-2">{badge.title}</h4>
                       <p className="text-sm text-muted-foreground mb-3">{badge.issuer}</p>
@@ -106,6 +106,7 @@ const Credentials = () => {
                       </Badge>
                     </Card>
                   </a>
+                  </Reveal>
                 ))}
               </div>
             </div>

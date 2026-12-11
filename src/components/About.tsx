@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { MapPin, Calendar, Award, Code } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import Reveal from '@/components/Reveal';
 //import profile from '@/assets/profile.jpg';
 import profile from '@/assets/picture1.jpg';
 
@@ -64,11 +65,11 @@ const About = () => {
                   <img
                     src={profile}
                     alt="Lits Bandiala - Multimedia and Graphic Designer"
-                    className="w-80 h-90 rounded-lg object-cover mx-auto shadow-elegant"
+                    className="w-80 h-90 rounded-lg object-cover mx-auto shadow-elegant transition-transform duration-700 hover:scale-[1.03] hover:-rotate-1"
                   />
                 </div>
                 {/* Decorative background */}
-                <div className="absolute -top-4 -right-4 w-80 h-80 bg-gradient-primary rounded-lg opacity-20 -z-10" />
+                <div className="absolute -top-4 -right-4 w-80 h-80 bg-gradient-primary rounded-lg opacity-20 -z-10 animate-float" />
               </div>
 
               <div className="mt-8 space-y-4">
@@ -105,13 +106,10 @@ const About = () => {
               <div className="space-y-6">
                 <h3 className="text-2xl font-bold mb-6">Experience</h3>
                 {experiences.map((exp, index) => (
-                  <Card 
-                    key={index} 
-                    className={`p-6 card-hover transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                    style={{ transitionDelay: `${500 + index * 100}ms` }}
-                  >
+                  <Reveal key={index} variant="right" delay={index * 150}>
+                  <Card className="group p-6 card-hover">
                     <div className="flex items-start space-x-4">
-                      <div className="bg-gradient-primary p-2 rounded-lg">
+                      <div className="bg-gradient-primary p-2 rounded-lg transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                         <exp.icon className="h-5 w-5 text-white" />
                       </div>
                       <div className="flex-1">
@@ -124,6 +122,7 @@ const About = () => {
                       </div>
                     </div>
                   </Card>
+                  </Reveal>
                 ))}
               </div>
             </div>
