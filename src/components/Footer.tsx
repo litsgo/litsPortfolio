@@ -13,6 +13,7 @@ const Footer = () => {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Facebook', href: '#facebook-pubmats' },
+    { name: 'Videos', href: '#videos' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
   ];

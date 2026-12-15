@@ -13,6 +13,7 @@ const Header = () => {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Facebook', href: '#facebook-pubmats' },
+    { name: 'Videos', href: '#videos' },
     { name: 'Skills', href: '#skills' },
     { name: 'Credentials', href: '#credentials' },
     { name: 'Contact', href: '#contact' },
@@ -78,7 +79,7 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-10 flex items-baseline space-x-5 lg:space-x-8">
               {navItems.map((item, index) => (
                 <button
                   key={item.name}

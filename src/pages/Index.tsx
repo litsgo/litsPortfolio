@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
 import FacebookPubmats from '@/components/FacebookPubmats';
+import Videos from '@/components/Videos';
 import Skills from '@/components/Skills';
 import Credentials from '@/components/Credentials';
 import Contact from '@/components/Contact';
@@ -17,6 +18,7 @@ const Index = () => {
         <About />
         <Projects />
         <FacebookPubmats />
+        <Videos />
         <Skills />
         <Credentials />
         <Contact />
