@@ -41,7 +41,8 @@ function doPost(e) {
     MailApp.sendEmail({
       to: TO_EMAIL,
       replyTo: email,
-      name: 'Portfolio Contact Form',
+      // Gmail only sends from your own address, so show the visitor as the sender name instead
+      name: name.replace(/["<>\r\n]/g, '') + ' (' + email + ')',
       subject: 'New portfolio message from ' + name,
       body: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
     });
