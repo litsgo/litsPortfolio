@@ -7,6 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 
+// Web app URL of the Google Apps Script in google-apps-script/contact-form.gs, which sends the message through Gmail
+const GMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwAEdBEvy98tiVBfSItrUdJiYe18NpHlJD9uc5FwfmXrVtXCvN8gkurPNT9P1oWjsa2HQ/exec';
+
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({
@@ -84,43 +87,27 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      // Choose server-side sending: SendGrid preferred, fallback to SMTP, otherwise FormSubmit
-      const useSendGrid = !!import.meta.env.VITE_USE_SENDGRID;
-      const useSMTP = !!import.meta.env.VITE_USE_SMTP;
-
-      let response;
-
-      if (useSendGrid) {
-        response = await fetch('/api/sendgrid', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
-      } else if (useSMTP) {
-        response = await fetch('/api/smtp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
-      } else {
-        response = await fetch('https://formsubmit.co/ajax/4f971b9e9ed5da1c23287692fad146b0', {
-          method: 'POST',
-          body: new FormData(e.currentTarget as HTMLFormElement),
-          headers: { 'Accept': 'application/json' }
-        });
+      if (!GMAIL_SCRIPT_URL) {
+        throw new Error('Gmail script URL is not set');
       }
 
-      if (response && response.ok) {
-        toast({ title: 'Message sent successfully!', description: "Thank you for reaching out. I'll get back to you soon." });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        const data = response ? await response.json().catch(() => ({})) : {};
-        throw new Error(data.message || 'Failed to send message');
+      // Sent URL-encoded so the browser can call Google Apps Script without a CORS preflight
+      const body = new URLSearchParams();
+      new FormData(e.currentTarget).forEach((value, key) => body.append(key, String(value)));
+
+      const response = await fetch(GMAIL_SCRIPT_URL, { method: 'POST', body });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Failed to send message');
       }
+
+      toast({ title: 'Message sent successfully!', description: "Thank you for reaching out. I'll get back to you soon." });
+      setFormData({ name: '', email: '', message: '' });
     } catch (error) {
       toast({
         title: "Error sending message",
@@ -152,10 +139,9 @@ const Contact = () => {
             <Card className="p-8 card-hover">
               <h3 className="text-2xl font-semibold mb-6">Send me a message</h3>
               
-              <form action="https://formsubmit.co/4f971b9e9ed5da1c23287692fad146b0" method="POST" onSubmit={handleSubmit} className="space-y-6">
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_subject" value="New contact form message" />
-                <input type="hidden" name="_replyto" value={formData.email} />
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Spam trap: hidden from visitors, bots tend to fill it in */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
                     Full Name
